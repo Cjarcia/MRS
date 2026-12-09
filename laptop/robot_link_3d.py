@@ -312,6 +312,8 @@ def main():
                 state["csv"].write(f"{now:.3f},{state['command']},"
                                    + ",".join(str(int(v)) for v in dists) + "\n")
                 state["rows"] += 1
+                if state["rows"] % 20 == 0:
+                    state["csv"].flush()        # write to disk every ~2 s
 
         if frames:
             dists = frames[-1]
