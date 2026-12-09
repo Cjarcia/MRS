@@ -1,0 +1,7 @@
+Debug/
+.launches/
+*.out
+*.obj
+*.map
+__pycache__/
+laptop/*.csv
