@@ -300,6 +300,10 @@ def main():
         for line in lines:
             print(f"robot: {line}")
             state["last_msg"] = line
+            # The robot stopped itself (lidar safety stop or bumper collision).
+            # Record STOP from here on so the training data matches what the robot did.
+            if line.startswith("Lidar stop") or line.startswith("Collision"):
+                state["command"] = "STOP"
 
         for dists in frames:
             state["frames"] += 1
